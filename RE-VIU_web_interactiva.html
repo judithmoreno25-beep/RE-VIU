@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RE-VIU | Moda circular</title>
+<style>
+:root{--green:#173f32;--mint:#e8f0e9;--cream:#f8f6f0;--ink:#202923;--muted:#66736b;--line:#dce4dc;--accent:#c6dfbd}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}
+header{background:var(--green);color:white;padding:42px 22px;text-align:center}
+header .brand{font-size:clamp(38px,7vw,64px);font-weight:900;letter-spacing:3px;margin:0}
+header .slogan{font-size:clamp(19px,3vw,27px);font-weight:700;margin:8px 0}
+header p{max-width:680px;margin:10px auto;color:#e5eee7}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0000000d}
+nav a{color:var(--green);text-decoration:none;font-weight:700;font-size:13px;padding:8px 11px;border-radius:20px;background:var(--mint)}
+main{max-width:980px;margin:auto;padding:20px}
+section{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);margin:22px 0;box-shadow:0 5px 20px #173f3208}
+h2{color:var(--green);font-size:26px;margin:0 0 8px}h3{color:var(--green);margin:18px 0 6px}
+.lead{color:var(--muted);margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.tile{background:var(--mint);border-radius:13px;padding:17px}.tile b{color:var(--green)}
+label{display:block;font-weight:700;margin:13px 0 5px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd6cc;border-radius:9px;font:inherit;background:white}
+textarea{min-height:90px;resize:vertical}
+fieldset{border:0;padding:0;margin:13px 0}fieldset label{font-weight:400;margin:7px 0}
+button{border:0;background:var(--green);color:white;border-radius:9px;padding:11px 17px;font-weight:700;cursor:pointer;margin-top:12px}
+button:hover{filter:brightness(1.12)}.result{background:var(--mint);border-radius:12px;padding:15px;margin-top:14px;color:var(--green);font-weight:700}
+.small{font-size:13px;color:var(--muted)}.event{border-left:4px solid var(--green);padding:10px 14px;background:#f5f8f4;border-radius:0 10px 10px 0;margin:10px 0}
+.beforeafter{display:grid;grid-template-columns:1fr 1fr;gap:12px}.visual{min-height:145px;border-radius:13px;background:linear-gradient(135deg,#d9e3da,#f3eee2);display:grid;place-items:center;text-align:center;padding:20px;color:var(--green);font-weight:700}
+footer{background:var(--green);color:white;text-align:center;padding:28px 18px;margin-top:30px}
+a{color:var(--green)}.hidden{display:none}
+@media(max-width:520px){nav{position:static}.beforeafter{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <p class="brand">RE-VIU</p>
+  <p class="slogan">Segona mà. Primera opció.</p>
+  <p>Moda circular per expressar el teu estil, reutilitzar i donar una nova vida a la roba.</p>
+</header>
+<nav>
+  <a href="#test">Test d'estil</a><a href="#opinions">La teva opinió</a><a href="#activitats">Activitats</a><a href="#transforma">Abans i després</a><a href="#vota">Vota</a><a href="#credits">Crèdits</a><a href="#contacte">Contacte</a>
+</nav>
+<main>
+<section id="test">
+<h2>1. Descobreix el teu estil!</h2><p class="lead">Respon aquestes preguntes i troba el perfil que més encaixa amb tu.</p>
+<label for="style">Quin estil t'agrada més?</label><select id="style"><option>Vintage</option><option>Urbà / Streetwear</option><option>Casual</option><option>Elegant</option></select>
+<label for="priority">Què valores més quan compres roba?</label><select id="priority"><option>Originalitat</option><option>Comoditat</option><option>Seguir les tendències</option><option>Un preu assequible</option></select>
+<label for="interest">Quin servei t'interessa més?</label><select id="interest"><option>Roba de segona mà</option><option>Reparació i personalització</option><option>Col·leccions reutilitzades</option><option>Sistema de crèdits</option></select>
+<button onclick="showStyle()">Descobreix el meu perfil</button><div id="styleResult" class="result hidden" aria-live="polite"></div>
+</section>
+<section id="opinions">
+<h2>2. Volem conèixer la teva opinió</h2><p class="lead">Ajuda'ns a millorar RE-VIU. Les respostes d'aquesta demostració no s'envien ni es desen.</p>
+<form onsubmit="demoSubmit(event,'opinionResult','Gràcies per compartir la teva opinió! Per recollir respostes reals, connecta aquest apartat amb Google Forms.')">
+<label for="age">Quina edat tens?</label><select id="age"><option>Menys de 16 anys</option><option>16-20 anys</option><option>21-25 anys</option><option>26-30 anys</option><option>Més de 30 anys</option></select>
+<label for="buy">Compraries roba de segona mà?</label><select id="buy"><option>Sí</option><option>No</option><option>Depèn del producte i del preu</option></select>
+<label for="feedback">Què milloraries de RE-VIU?</label><textarea id="feedback" placeholder="Escriu la teva opinió..."></textarea>
+<button type="submit">Enviar resposta</button></form><div id="opinionResult" class="result hidden" aria-live="polite"></div>
+</section>
+<section id="activitats">
+<h2>3. Activitats i tallers</h2><p class="lead">Aquest és un exemple de calendari d'activitats que RE-VIU podria organitzar. Les dates encara no estan confirmades.</p>
+<div class="event"><b>Taller de personalització</b><br>Aprèn a donar un toc diferent a samarretes i altres peces.</div>
+<div class="event"><b>Jornada d'intercanvi de roba</b><br>Porta peces que ja no utilitzis i descobreix noves opcions.</div>
+<div class="event"><b>Taller de transformació</b><br>Converteix texans antics en bosses i complements.</div>
+<p class="small">Per publicar dates reals, insereix un Google Calendar a Google Sites.</p>
+</section>
+<section id="transforma">
+<h2>4. Abans i després</h2><p class="lead">Una peça, una nova oportunitat. Descobreix com una peça que ja no fem servir pot convertir-se en un producte diferent.</p>
+<div class="beforeafter"><div class="visual">ABANS<br>Texans que ja no utilitzem</div><div class="visual">DESPRÉS<br>Bossa creada amb teixit reutilitzat</div></div>
+<p>També podem transformar samarretes, jaquetes i retalls en peces i accessoris originals.</p>
+</section>
+<section id="vota">
+<h2>5. Tu decideixes la pròxima col·lecció!</h2><p class="lead">Quin producte t'agradaria trobar a la pròxima col·lecció RE-VIU?</p>
+<form onsubmit="demoSubmit(event,'voteResult','Gràcies! La teva opció ha quedat seleccionada en aquesta demostració. Per comptabilitzar vots reals, utilitza Google Forms.')">
+<fieldset>
+<label><input type="radio" name="vote" value="Bosses fetes amb texans reutilitzats" required> Bosses fetes amb texans reutilitzats</label>
+<label><input type="radio" name="vote" value="Samarretes personalitzades"> Samarretes personalitzades</label>
+<label><input type="radio" name="vote" value="Motxilles amb teixits recuperats"> Motxilles amb teixits recuperats</label>
+<label><input type="radio" name="vote" value="Accessoris i complements"> Accessoris i complements</label>
+</fieldset><button type="submit">Enviar el meu vot</button></form><div id="voteResult" class="result hidden" aria-live="polite"></div>
+</section>
+<section id="credits">
+<h2>6. Calcula els teus crèdits RE-VIU</h2><p class="lead">Porta la roba que ja no utilitzes i descobreix quants crèdits podries aconseguir.</p>
+<label for="pieces">Quantes peces de roba portaràs?</label><input id="pieces" type="range" min="1" max="10" value="3" oninput="calcCredits()">
+<div class="result"><span id="pieceCount">3</span> peces = <span id="creditCount">15</span> crèdits</div>
+<p class="small">Simulació orientativa: 5 crèdits per peça. Les condicions reals dependrien del tipus i l'estat de cada peça.</p>
+</section>
+<section id="contacte">
+<h2>7. Contacta amb nosaltres</h2><p class="lead">Tens alguna pregunta o proposta? Ens agradaria saber què en penses.</p>
+<form onsubmit="demoSubmit(event,'contactResult','El missatge s'ha preparat en aquesta demostració, però no s'ha enviat. Connecta un Google Form per rebre missatges reals.')">
+<label for="name">Nom</label><input id="name" required placeholder="El teu nom">
+<label for="email">Correu electrònic</label><input id="email" type="email" required placeholder="nom@exemple.com">
+<label for="message">Missatge</label><textarea id="message" required placeholder="Escriu el teu missatge..."></textarea>
+<button type="submit">Enviar missatge</button></form><div id="contactResult" class="result hidden" aria-live="polite"></div>
+</section>
+</main>
+<footer><b style="font-size:25px;letter-spacing:2px">RE-VIU</b><br>Segona mà. Primera opció.<br><span class="small" style="color:#e5eee7">Moda circular · Reutilitza · Transforma · Renova</span></footer>
+<script>
+function showStyle(){const s=document.getElementById('style').value,p=document.getElementById('priority').value,i=document.getElementById('interest').value;const d={Vintage:'Tens un estil retro i original. T’agrada recuperar peces amb història.', 'Urbà / Streetwear':'T’agrada destacar amb looks actuals i diferents.',Casual:'Prefereixes la comoditat i les peces versàtils.',Elegant:'T’agraden els estils cuidats i atemporals.'};const e=document.getElementById('styleResult');e.textContent=d[s]+' Valores sobretot '+p.toLowerCase()+' i t’interessa: '+i+'.';e.classList.remove('hidden')}
+function calcCredits(){let n=+document.getElementById('pieces').value;document.getElementById('pieceCount').textContent=n;document.getElementById('creditCount').textContent=n*5}
+function demoSubmit(ev,id,msg){ev.preventDefault();const e=document.getElementById(id);e.textContent=msg;e.classList.remove('hidden')}
+</script>
+</body></html>
